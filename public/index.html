@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local OSINT practice workbench for public-source and synthetic investigations.">
+  <meta name="theme-color" content="#101817">
+  <title>Fieldwork · OSINT Practice Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="#board" aria-label="Fieldwork challenge board"><span class="brand-mark" aria-hidden="true">⌖</span>FIELD<span>WORK</span></a>
+      <div class="session">
+        <span class="local"><i></i> Local session</span>
+        <label class="mode-label">Mode
+          <select id="mode">
+            <option value="practice">Practice Mode</option>
+            <option value="study">Study Mode</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section id="board" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="terrain" width="640" height="280" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="kicker"><span></span> <span class="kicker-label" id="catalog-kicker">PUBLIC-SOURCE INVESTIGATIONS</span></p>
+          <h1 id="board-title">Challenge board<span>.</span></h1>
+          <p id="catalog-description">Investigate NASA’s Apollo 11 archive and IANA’s reserved example.com domain using public tools.</p>
+        </div>
+        <div class="map-label" aria-hidden="true">SYNTHETIC SURVEY GRID <b>⊕</b></div>
+      </div>
+      <div class="metrics" aria-label="Case progress">
+        <div><strong id="count-total">—</strong><span>Total cases</span></div>
+        <div><strong id="count-active">—</strong><span>In progress</span></div>
+        <div><strong id="count-done">—</strong><span>Completed</span></div>
+        <div class="metric-bar"><label for="completion">Completion <span id="completion-label">—</span></label><progress id="completion" max="100" value="0"></progress></div>
+      </div>
+      <div class="catalog">
+        <aside class="domains" aria-labelledby="domain-title">
+          <h2 id="domain-title">Investigative domains</h2>
+          <div id="domain-filters"></div>
+        </aside>
+        <section class="case-section" aria-labelledby="cases-title">
+          <div class="catalog-header">
+            <div><h2 id="cases-title">All cases</h2><p id="result-count" aria-live="polite">Loading catalog…</p></div>
+            <div class="filters">
+              <label><span>Catalog</span><select id="track"><option value="public">Public sources</option><option value="synthetic">Synthetic lab</option></select></label>
+              <label><span>Difficulty</span><select id="tier-filter"><option value="">All difficulties</option></select></label>
+              <label><span>Status</span><select id="status-filter"><option value="">Any status</option><option>New</option><option>In progress</option><option>Completed</option></select></label>
+            </div>
+          </div>
+          <div id="case-list" class="case-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="workbench" hidden aria-label="Investigation workbench"></section>
+    <p class="notice" id="notice" role="alert" hidden></p>
+  </main>
+  <footer class="shell footer"><span>FIELDWORK / OSINT PRACTICE LAB</span><span>127.0.0.1 · Local progress</span></footer>
+</body>
+</html>
+
